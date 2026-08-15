@@ -1,0 +1,341 @@
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Porsche Sales Intelligence — Dashboard</title>
+<style>
+:root{
+  --bg:#f3f3f0;--panel:#fff;--ink:#0b0b0b;--muted:#6f6f6f;--line:#dededb;
+  --red:#d5001c;--red2:#b40018;--dark:#101010;--soft:#ededeb;
+  --shadow:0 14px 35px rgba(0,0,0,.07);
+}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+.header{position:relative;min-height:300px;color:#fff;padding:28px 42px;display:flex;align-items:flex-start;justify-content:space-between;gap:20px;overflow:hidden;background:#070707 url('https://cdn.mos.cms.futurecdn.net/QEswiud9ZrfnYfptUkWPMM.jpg') center/cover no-repeat}
+.header:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.92),rgba(0,0,0,.55) 48%,rgba(0,0,0,.15)),linear-gradient(0deg,rgba(0,0,0,.65),transparent 60%);z-index:0}
+.header>*{position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:16px}.crest{width:72px;height:72px;flex:0 0 72px;border:2px solid #fff;border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:800;font-size:9px;line-height:1.05;letter-spacing:.08em;padding:5px}
+.brand h1{font-size:21px;letter-spacing:.18em;margin:0;font-weight:700}.brand p{margin:5px 0 0;color:#ddd;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+.header .tag{font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:#ddd;padding-top:10px}
+.header-title{position:absolute;left:42px;bottom:30px}.header-title .eyebrow{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#ffb400;font-weight:700;margin-bottom:8px}.header-title h2{font-size:46px;letter-spacing:-.045em;margin:0}.header-title p{margin:8px 0 0;color:#ddd;font-size:13px}
+.wrap{max-width:1450px;margin:auto;padding:28px 34px 44px}
+.hero{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}.hero h2{font-size:40px;line-height:1.05;margin:0;letter-spacing:-.04em}.hero p{color:var(--muted);margin:9px 0 0;font-size:14px}.redline{width:70px;height:5px;background:linear-gradient(90deg,var(--red),#ffb400);margin-bottom:13px}
+.filters{display:grid;grid-template-columns:1.4fr 1fr 1.2fr 1.2fr auto;gap:10px;background:var(--panel);padding:15px;border:1px solid var(--line);box-shadow:var(--shadow);margin-bottom:18px}
+label{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:#777;display:block;margin:0 0 7px}
+select,.btn{width:100%;height:42px;border:1px solid #cfcfcb;background:#fff;padding:0 12px;font-size:13px;color:#111;border-radius:0}
+.btn{background:#111;color:#fff;border-color:#111;cursor:pointer;font-weight:700;letter-spacing:.04em}.btn:hover{background:#333}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.kpi{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);padding:20px 21px;min-height:118px;box-shadow:var(--shadow)}.kpi:after{content:"";position:absolute;right:-25px;bottom:-35px;width:90px;height:90px;border-radius:50%;background:#d5001c;opacity:.08}.kpi:nth-child(2):after{background:#ffb400}.kpi:nth-child(3):after{background:#111}.kpi .lbl{font-size:10px;color:#777;text-transform:uppercase;letter-spacing:.13em}.kpi .value{font-size:31px;font-weight:700;letter-spacing:-.04em;margin-top:10px}.kpi .sub{font-size:11px;color:#777;margin-top:6px}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.card{position:relative;background:#fff;border:1px solid var(--line);padding:22px;box-shadow:var(--shadow);min-width:0;overflow:hidden}.card:before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,#111 0 55%,#d5001c 55% 80%,#ffb400 80%)}.card h3{font-size:16px;margin:0 0 5px;letter-spacing:-.02em}.card .desc{font-size:11px;color:#777;margin-bottom:16px}.wide{grid-column:1/-1}
+.chart{min-height:310px;position:relative}.bars{display:flex;align-items:end;height:240px;gap:10px;border-bottom:1px solid #ccc;padding:10px 8px 0}.barcol{height:100%;flex:1;display:flex;align-items:end;justify-content:center;min-width:20px}.bar{width:72%;max-width:62px;background:#171717;position:relative;transition:.2s}.bar:hover{background:var(--red)}.bar span{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);font-size:10px;font-weight:700}.xlab{font-size:9px;color:#666;text-align:center;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.citytable{width:100%;border-collapse:collapse;font-size:12px}.citytable th{text-align:left;font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:#777;padding:0 0 10px;border-bottom:1px solid #ddd}.citytable td{padding:10px 0;border-bottom:1px solid #eee}.rank{font-weight:700;width:30px}.pill{display:inline-block;background:#f0f0ee;padding:4px 7px;font-size:10px}.insight{border-left:3px solid var(--red);padding:13px 15px;background:#f7f7f5;margin-top:15px;font-size:12px;line-height:1.55}.legend{display:flex;gap:18px;margin-top:12px;font-size:10px;color:#777}.dot{display:inline-block;width:8px;height:8px;background:#111;margin-right:5px}.dot.red{background:var(--red)}
+.donut-wrap{display:flex;align-items:center;gap:28px;min-height:250px}.donut{width:190px;height:190px;border-radius:50%;position:relative;flex:0 0 190px}.donut:after{content:"";position:absolute;inset:48px;background:#fff;border-radius:50%}.donut-center{
+    position:absolute;
+    inset:0;
+    z-index:2;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+}
+
+.donut-value{
+    font-size:28px;
+    font-weight:800;
+    line-height:1;
+}
+
+.donut-label{
+    margin-top:7px;
+    font-size:8px;
+    font-weight:700;
+    letter-spacing:.18em;
+    color:#777;
+}.donut-center small{display:block;font-size:9px;color:#777;text-transform:uppercase;letter-spacing:.1em}.dlegend{display:grid;gap:10px;font-size:11px}.dlegend span{display:flex;align-items:center;gap:8px}.swatch{width:10px;height:10px;display:inline-block}.hbars{display:grid;gap:13px;padding:8px 0}.hrow{display:grid;grid-template-columns:105px 1fr 45px;gap:10px;align-items:center;font-size:10px}.track{height:12px;background:#eee}.fill{height:100%;background:linear-gradient(90deg,#111,#d5001c)}.empty{text-align:center;padding:80px 20px;color:#777}.footer{padding:25px 0 0;color:#888;font-size:10px;display:flex;justify-content:space-between}
+@media(max-width:1000px){.filters{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.header{min-height:250px;padding:24px}.header-title{left:24px}.header-title h2{font-size:38px}}
+@media(max-width:600px){.header{padding:18px}.wrap{padding:20px}.hero h2{font-size:30px}.filters{grid-template-columns:1fr}.kpis{grid-template-columns:1fr}.bars{gap:5px}}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="brand"><div class="crest">PORSCHE</div><div><h1>PORSCHE</h1><p>Sales Intelligence</p></div></div>
+  <div class="tag">Performance · Precision · Insight</div>
+  <div class="header-title"><div class="eyebrow">Porsche Sales Intelligence</div><h2>Driven by data.</h2><p>Performance comercial com a precisão de Stuttgart.</p></div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div><div class="redline"></div><h2>Sales Dashboard</h2><p>Visão executiva do desempenho comercial da base Porsche.</p></div>
+    <div class="tag" style="color:#777">100 registros · base sanitizada</div>
+  </section>
+
+  <section class="filters">
+    <div><label>Modelo da Porsche</label><select id="model"><option value="">Todos</option><option value="718 Boxster">718 Boxster</option><option value="718 Boxster GTS">718 Boxster GTS</option><option value="718 Cayman">718 Cayman</option><option value="718 Cayman GT4 RS">718 Cayman GT4 RS</option><option value="718 Cayman S">718 Cayman S</option><option value="718 Spyder RS">718 Spyder RS</option><option value="911 Carrera">911 Carrera</option><option value="911 Carrera Cabriolet">911 Carrera Cabriolet</option><option value="911 Carrera GTS">911 Carrera GTS</option><option value="911 Carrera S">911 Carrera S</option><option value="911 Dakar">911 Dakar</option><option value="911 GT3">911 GT3</option><option value="911 GT3 RS">911 GT3 RS</option><option value="911 Targa 4">911 Targa 4</option><option value="911 Targa 4S">911 Targa 4S</option><option value="911 Turbo">911 Turbo</option><option value="911 Turbo S">911 Turbo S</option><option value="Cayenne">Cayenne</option><option value="Cayenne Coupe">Cayenne Coupe</option><option value="Cayenne E-Hybrid">Cayenne E-Hybrid</option><option value="Cayenne S">Cayenne S</option><option value="Cayenne Turbo">Cayenne Turbo</option><option value="Cayenne Turbo GT">Cayenne Turbo GT</option><option value="Macan">Macan</option><option value="Macan Electric">Macan Electric</option><option value="Macan GTS">Macan GTS</option><option value="Macan S">Macan S</option><option value="Macan T">Macan T</option><option value="Panamera">Panamera</option><option value="Panamera 4">Panamera 4</option><option value="Panamera 4 E-Hybrid">Panamera 4 E-Hybrid</option><option value="Panamera 4S">Panamera 4S</option><option value="Panamera Turbo">Panamera Turbo</option><option value="Panamera Turbo S">Panamera Turbo S</option><option value="Taycan">Taycan</option><option value="Taycan 4S">Taycan 4S</option><option value="Taycan Cross Turismo">Taycan Cross Turismo</option><option value="Taycan GTS">Taycan GTS</option><option value="Taycan Turbo">Taycan Turbo</option><option value="Taycan Turbo S">Taycan Turbo S</option></select></div>
+    <div><label>Model Year</label><select id="year"><option value="">Todos</option><option value="2020">2020</option><option value="2021">2021</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option></select></div>
+    <div><label>City</label><select id="city"><option value="">Todos</option><option value="Albuquerque">Albuquerque</option><option value="Anaheim">Anaheim</option><option value="Anchorage">Anchorage</option><option value="Arlington">Arlington</option><option value="Atlanta">Atlanta</option><option value="Austin">Austin</option><option value="Bakersfield">Bakersfield</option><option value="Boise">Boise</option><option value="Boston">Boston</option><option value="Buffalo">Buffalo</option><option value="Chandler">Chandler</option><option value="Charlotte">Charlotte</option><option value="Chesapeake">Chesapeake</option><option value="Chicago">Chicago</option><option value="Cincinnati">Cincinnati</option><option value="Cleveland">Cleveland</option><option value="Colorado Springs">Colorado Springs</option><option value="Columbus">Columbus</option><option value="Corpus Christi">Corpus Christi</option><option value="Dallas">Dallas</option><option value="Denver">Denver</option><option value="Detroit">Detroit</option><option value="Durham">Durham</option><option value="Fort Worth">Fort Worth</option><option value="Fresno">Fresno</option><option value="Garland">Garland</option><option value="Greensboro">Greensboro</option><option value="Henderson">Henderson</option><option value="Honolulu">Honolulu</option><option value="Houston">Houston</option><option value="Indianapolis">Indianapolis</option><option value="Irvine">Irvine</option><option value="Irving">Irving</option><option value="Jacksonville">Jacksonville</option><option value="Jersey City">Jersey City</option><option value="Kansas City">Kansas City</option><option value="Laredo">Laredo</option><option value="Las Vegas">Las Vegas</option><option value="Lexington">Lexington</option><option value="Lincoln">Lincoln</option><option value="Long Beach">Long Beach</option><option value="Los Angeles">Los Angeles</option><option value="Lubbock">Lubbock</option><option value="Madison">Madison</option><option value="Mesa">Mesa</option><option value="Miami">Miami</option><option value="Milwaukee">Milwaukee</option><option value="Minneapolis">Minneapolis</option><option value="Nashville">Nashville</option><option value="New Orleans">New Orleans</option><option value="New York">New York</option><option value="Newark">Newark</option><option value="Norfolk">Norfolk</option><option value="Oakland">Oakland</option><option value="Omaha">Omaha</option><option value="Orlando">Orlando</option><option value="Philadelphia">Philadelphia</option><option value="Phoenix">Phoenix</option><option value="Pittsburgh">Pittsburgh</option><option value="Plano">Plano</option><option value="Portland">Portland</option><option value="Raleigh">Raleigh</option><option value="Reno">Reno</option><option value="Riverside">Riverside</option><option value="Sacramento">Sacramento</option><option value="Salt Lake City">Salt Lake City</option><option value="San Antonio">San Antonio</option><option value="San Diego">San Diego</option><option value="San Francisco">San Francisco</option><option value="San Jose">San Jose</option><option value="Scottsdale">Scottsdale</option><option value="Seattle">Seattle</option><option value="St. Louis">St. Louis</option><option value="Tampa">Tampa</option><option value="Toledo">Toledo</option><option value="Tucson">Tucson</option><option value="Tulsa">Tulsa</option><option value="Virginia Beach">Virginia Beach</option><option value="Wichita">Wichita</option></select></div>
+    <div><label>Pay method</label><select id="pay"><option value="">Todos</option><option value="ACH Payment">ACH Payment</option><option value="Bank Transfer">Bank Transfer</option><option value="Cash">Cash</option><option value="Credit Card">Credit Card</option><option value="Crypto Payment">Crypto Payment</option><option value="Debit Card">Debit Card</option><option value="Financing">Financing</option><option value="Lease">Lease</option><option value="Wire Transfer">Wire Transfer</option></select></div>
+    <div style="display:flex;align-items:end"><button class="btn" onclick="resetFilters()">LIMPAR</button></div>
+  </section>
+
+  <section class="kpis">
+    <div class="kpi"><div class="lbl">Vendas</div><div class="value" id="kSales">100</div><div class="sub">veículos no recorte atual</div></div>
+    <div class="kpi"><div class="lbl">Faturamento</div><div class="value" id="kRevenue">US$&nbsp;12.827.801</div><div class="sub">soma dos preços de venda</div></div>
+    <div class="kpi"><div class="lbl">Model Year líder</div><div class="value" id="kYear">2024</div><div class="sub" id="kYearSub">29 vendas</div></div>
+    <div class="kpi"><div class="lbl">Modelo líder</div><div class="value" id="kModel">Cayenne Coupe</div><div class="sub" id="kModelSub">4 vendas</div></div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h3>Principais modelos por cidade</h3>
+      <div class="desc">Top cidades pelo volume de vendas e seu modelo mais recorrente.</div>
+      <div id="cityTable"><table class="citytable"><thead><tr><th>#</th><th>Cidade</th><th>Vendas</th><th>Modelo popular</th><th>Qtd.</th></tr></thead><tbody><tr><td class="rank">01</td><td>Atlanta</td><td>3</td><td><span class="pill">911 Carrera Cabriolet</span></td><td>1</td></tr><tr><td class="rank">02</td><td>Boston</td><td>2</td><td><span class="pill">718 Cayman</span></td><td>1</td></tr><tr><td class="rank">03</td><td>Seattle</td><td>2</td><td><span class="pill">911 Turbo S</span></td><td>1</td></tr><tr><td class="rank">04</td><td>Austin</td><td>2</td><td><span class="pill">Cayenne Coupe</span></td><td>1</td></tr><tr><td class="rank">05</td><td>Denver</td><td>2</td><td><span class="pill">Macan S</span></td><td>1</td></tr><tr><td class="rank">06</td><td>San Diego</td><td>2</td><td><span class="pill">Cayenne E-Hybrid</span></td><td>1</td></tr><tr><td class="rank">07</td><td>Chicago</td><td>2</td><td><span class="pill">718 Boxster</span></td><td>1</td></tr><tr><td class="rank">08</td><td>Phoenix</td><td>2</td><td><span class="pill">Macan GTS</span></td><td>1</td></tr><tr><td class="rank">09</td><td>Dallas</td><td>2</td><td><span class="pill">Taycan Turbo</span></td><td>2</td></tr><tr><td class="rank">10</td><td>Las Vegas</td><td>2</td><td><span class="pill">911 GT3</span></td><td>2</td></tr></tbody></table></div>
+      <div class="insight" id="cityInsight">Insight: Atlanta apresenta o maior volume no recorte (3 vendas), com 911 Carrera Cabriolet como modelo mais recorrente. Compare outras cidades usando o filtro para encontrar padrões locais.</div>
+    </div>
+
+    <div class="card">
+      <h3>Model Year mais vendido</h3>
+      <div class="desc">Distribuição dos anos de modelo no recorte selecionado.</div>
+      <div class="chart"><div class="bars" id="yearBars"><div class="barcol"><div class="bar" style="height:12.137931034482758%;"><span>4</span></div></div><div style="display:none"></div><div class="barcol"><div class="bar" style="height:36.41379310344828%;"><span>12</span></div></div><div style="display:none"></div><div class="barcol"><div class="bar" style="height:48.55172413793103%;"><span>16</span></div></div><div style="display:none"></div><div class="barcol"><div class="bar" style="height:57.6551724137931%;"><span>19</span></div></div><div style="display:none"></div><div class="barcol"><div class="bar" style="height:88%;background:#d5001c"><span>29</span></div></div><div style="display:none"></div><div class="barcol"><div class="bar" style="height:48.55172413793103%;"><span>16</span></div></div><div style="display:none"></div><div class="barcol"><div class="bar" style="height:12.137931034482758%;"><span>4</span></div></div><div style="display:none"></div></div><div style="display:flex;gap:10px;padding:0 8px"><div style="flex:1;text-align:center;font-size:9px;color:#666">2020</div><div style="flex:1;text-align:center;font-size:9px;color:#666">2021</div><div style="flex:1;text-align:center;font-size:9px;color:#666">2022</div><div style="flex:1;text-align:center;font-size:9px;color:#666">2023</div><div style="flex:1;text-align:center;font-size:9px;color:#666">2024</div><div style="flex:1;text-align:center;font-size:9px;color:#666">2025</div><div style="flex:1;text-align:center;font-size:9px;color:#666">2026</div></div></div>
+      <div class="legend"><span><i class="dot"></i>Vendas</span><span><i class="dot red"></i>Maior volume</span></div>
+    </div>
+
+    <div class="card wide">
+      <h3>Popularidade dos modelos</h3>
+      <div class="desc">Quais Porsches concentram a demanda dentro de cada cidade selecionada.</div>
+      <div class="chart"><div class="bars" id="modelBars"><div class="barcol"><div class="bar" title="Cayenne Coupe" style="height:88%;background:#d5001c"><span>4</span></div></div><div class="barcol"><div class="bar" title="Taycan 4S" style="height:88%;background:#d5001c"><span>4</span></div></div><div class="barcol"><div class="bar" title="Cayenne E-Hybrid" style="height:88%;background:#d5001c"><span>4</span></div></div><div class="barcol"><div class="bar" title="Panamera" style="height:88%;background:#d5001c"><span>4</span></div></div><div class="barcol"><div class="bar" title="Macan Electric" style="height:88%;background:#d5001c"><span>4</span></div></div><div class="barcol"><div class="bar" title="Macan T" style="height:88%;background:#d5001c"><span>4</span></div></div><div class="barcol"><div class="bar" title="718 Cayman" style="height:66%;"><span>3</span></div></div><div class="barcol"><div class="bar" title="911 Turbo S" style="height:66%;"><span>3</span></div></div><div class="barcol"><div class="bar" title="Macan S" style="height:66%;"><span>3</span></div></div><div class="barcol"><div class="bar" title="718 Boxster" style="height:66%;"><span>3</span></div></div><div class="barcol"><div class="bar" title="Macan GTS" style="height:66%;"><span>3</span></div></div><div class="barcol"><div class="bar" title="Taycan Turbo" style="height:66%;"><span>3</span></div></div></div><div style="display:flex;gap:10px;padding:0 8px"><div style="flex:1;text-align:center;font-size:9px;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="Cayenne Coupe">Cayenne Coupe</div><div style="flex:1;text-align:center;font-size:9px;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="Taycan 4S">Taycan 4S</div><div style="flex:1;text-align:center;font-size:9px;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="Cayenne E-Hybrid">Cayenne E-Hybrid</div><div style="flex:1;text-align:center;font-size:9px;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="Panamera">Panamera</div><div style="flex:1;text-align:center;font-size:9px;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="Macan Electric">Macan Electric</div><div style="flex:1;text-align:center;font-size:9px;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="Macan T">Macan T</div><div style="flex:1;text-align:center;font-size:9px;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="718 Cayman">718 Cayman</div><div style="flex:1;text-align:center;font-size:9px;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="911 Turbo S">911 Turbo S</div><div style="flex:1;text-align:center;font-size:9px;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="Macan S">Macan S</div><div style="flex:1;text-align:center;font-size:9px;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="718 Boxster">718 Boxster</div><div style="flex:1;text-align:center;font-size:9px;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="Macan GTS">Macan GTS</div><div style="flex:1;text-align:center;font-size:9px;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="Taycan Turbo">Taycan Turbo</div></div></div>
+      <div class="insight" id="modelInsight">Insight: Cayenne Coupe lidera o recorte com 4 venda(s). Use o filtro de cidade para identificar onde esse modelo concentra sua popularidade.</div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h3>Mix de formas de pagamento</h3>
+      <div class="desc">Participação das vendas por método de pagamento.</div>
+      <div id="payChart" class="donut-wrap">
+      <div class="donut" style="background:conic-gradient(#111 0deg 93.60000000000001deg,#d5001c 93.60000000000001deg 147.60000000000002deg,#b62f28 147.60000000000002deg 194.40000000000003deg,#daa44e 194.40000000000003deg 237.60000000000002deg,#935614 237.60000000000002deg 273.6deg,#87b622 273.6deg 309.6deg,#20519e 309.6deg 331.20000000000005deg,#999 331.20000000000005deg 345.6deg);">
+        <div class="donut-center">
+
+          <div class="donut-value">
+            100
+          </div>
+
+          <div class="donut-label">
+            VENDAS
+          </div>
+
+        </div>
+      </div>
+
+      <div class="dlegend">
+        
+          <span>
+            <i class="swatch" style="background:#111"></i>
+
+            Wire Transfer: <b>26%</b>
+          </span>
+        
+          <span>
+            <i class="swatch" style="background:#d5001c"></i>
+
+            Credit Card: <b>15%</b>
+          </span>
+        
+          <span>
+            <i class="swatch" style="background:#b62f28;"></i>
+
+            Financing: <b>13%</b>
+          </span>
+        
+          <span>
+            <i class="swatch" style="background:#daa44e;"></i>
+
+            Cash: <b>12%</b>
+          </span>
+        
+          <span>
+            <i class="swatch" style="background:#935614;"></i>
+
+            Bank Transfer: <b>10%</b>
+          </span>
+        
+          <span>
+            <i class="swatch" style="background:#87b622;"></i>
+
+            Lease: <b>10%</b>
+          </span>
+        
+          <span>
+            <i class="swatch" style="background:#20519e;"></i>
+
+            Crypto Payment: <b>6%</b>
+          </span>
+        
+          <span>
+            <i class="swatch" style="background:#999"></i>
+
+            Debit Card: <b>4%</b>
+          </span>
+        
+      </div>
+    </div>
+    </div>
+    <div class="card">
+      <h3>Faturamento por cidade</h3>
+      <div class="desc">Ranking das cidades por valor total vendido.</div>
+      <div id="revenueCity" class="hbars"><div class="hrow"><span title="Las Vegas">Las Vegas</span><div class="track"><div class="fill" style="width:100%"></div></div><b>US$&nbsp;473.500</b></div><div class="hrow"><span title="Atlanta">Atlanta</span><div class="track"><div class="fill" style="width:91.82682154171067%"></div></div><b>US$&nbsp;434.800</b></div><div class="hrow"><span title="New Orleans">New Orleans</span><div class="track"><div class="fill" style="width:76.32523759239704%"></div></div><b>US$&nbsp;361.400</b></div><div class="hrow"><span title="Wichita">Wichita</span><div class="track"><div class="fill" style="width:74.25554382259769%"></div></div><b>US$&nbsp;351.600</b></div><div class="hrow"><span title="Boston">Boston</span><div class="track"><div class="fill" style="width:69.44033790918691%"></div></div><b>US$&nbsp;328.800</b></div><div class="hrow"><span title="Dallas">Dallas</span><div class="track"><div class="fill" style="width:66.99060190073918%"></div></div><b>US$&nbsp;317.201</b></div><div class="hrow"><span title="Seattle">Seattle</span><div class="track"><div class="fill" style="width:66.2935586061246%"></div></div><b>US$&nbsp;313.900</b></div><div class="hrow"><span title="San Diego">San Diego</span><div class="track"><div class="fill" style="width:64.14994720168956%"></div></div><b>US$&nbsp;303.750</b></div></div>
+    </div>
+  </section>
+
+  <div class="footer"><span>Fonte: Planilha base Porsche (Sanitizada).xlsx</span><span>Interface inspirada no Porsche Design System</span></div>
+</main>
+<script>
+const DATA = [{"sale_id": 6, "SaleDate_SNTZD": "INVALID", "customer_name": "Michael Adams", "PorscheModel_SNTZD": "718 Cayman", "ModelYear_SNTZD": 2022, "SalesPrice_SNTZD": 79500.0, "VehicleMileage_SNTZD": 9800, "PayMethod_SNTZD": "Credit Card", "City_SNTZD": "Boston", "State_SNTZD": "MA", "salesperson": "kevin", "DeliveryStatus_SNTZD": "Delivered"}, {"sale_id": 7, "SaleDate_SNTZD": "2024-03-14", "customer_name": "SOPHIA Miller", "PorscheModel_SNTZD": "911 Turbo S", "ModelYear_SNTZD": 2024, "SalesPrice_SNTZD": 235000.0, "VehicleMileage_SNTZD": 1200, "PayMethod_SNTZD": "Wire Transfer", "City_SNTZD": "Seattle", "State_SNTZD": "WA", "salesperson": "AMANDA scott", "DeliveryStatus_SNTZD": "Delivered"}, {"sale_id": 8, "SaleDate_SNTZD": "2024-04-18", "customer_name": "Daniel-Jones", "PorscheModel_SNTZD": "Cayenne Coupe", "ModelYear_SNTZD": 2023, "SalesPrice_SNTZD": 112750.0, "VehicleMileage_SNTZD": 6400, "PayMethod_SNTZD": "Financing", "City_SNTZD": "Austin", "State_SNTZD": "TX", "salesperson": "Brian Hall", "DeliveryStatus_SNTZD": "In Transit"}, {"sale_id": 9, "SaleDate_SNTZD": "INVALID", "customer_name": "Olivia Brown", "PorscheModel_SNTZD": "Macan S", "ModelYear_SNTZD": 2021, "SalesPrice_SNTZD": 68900.0, "VehicleMileage_SNTZD": 28, "PayMethod_SNTZD": "Cash", "City_SNTZD": "Denver", "State_SNTZD": "CO", "salesperson": "jessica", "DeliveryStatus_SNTZD": "Pending"}, {"sale_id": 10, "SaleDate_SNTZD": "2024-05-22", "customer_name": "Ethan Wilson", "PorscheModel_SNTZD": "Taycan 4S", "ModelYear_SNTZD": 2024, "SalesPrice_SNTZD": 121000.0, "VehicleMileage_SNTZD": 0, "PayMethod_SNTZD": "Bank Transfer", "City_SNTZD": "Los Angeles", "State_SNTZD": "CA", "salesperson": "Thomas King", "DeliveryStatus_SNTZD": "Delivered"}, {"sale_id": 11, "SaleDate_SNTZD": "2024-08-06", "customer_name": "Ava Martinez", "PorscheModel_SNTZD": "Panamera 4", "ModelYear_SNTZD": 2023, "SalesPrice_SNTZD": 104500.0, "VehicleMileage_SNTZD": 14500, "PayMethod_SNTZD": "Credit Card", "City_SNTZD": "Miami", "State_SNTZD": "FL", "salesperson": "LISA ray", "DeliveryStatus_SNTZD": "Cancelled"}, {"sale_id": 12, "SaleDate_SNTZD": "2024.07.11", "customer_name": "Noah Davis", "PorscheModel_SNTZD": "911 Carrera S", "ModelYear_SNTZD": 2020, "SalesPrice_SNTZD": 96300.0, "VehicleMileage_SNTZD": 41000, "PayMethod_SNTZD": "Lease", "City_SNTZD": "New York", "State_SNTZD": "NY", "salesperson": "Mark Evans", "DeliveryStatus_SNTZD": "Delivered"}, {"sale_id": 13, "SaleDate_SNTZD": "INVALID", "customer_name": "Isabella Garcia", "PorscheModel_SNTZD": "Cayenne E-Hybrid", "ModelYear_SNTZD": 2022, "SalesPrice_SNTZD": 89750.0, "VehicleMileage_SNTZD": 11744, "PayMethod_SNTZD": "Wire Transfer", "City_SNTZD": "San Diego", "State_SNTZD": "CA", "salesperson": "nancy reed", "DeliveryStatus_SNTZD": "Pending Approval"}, {"sale_id": 14, "SaleDate_SNTZD": "2024-08-19", "customer_name": "Liam Rodriguez", "PorscheModel_SNTZD": "718 Boxster", "ModelYear_SNTZD": 2021, "SalesPrice_SNTZD": 73500.0, "VehicleMileage_SNTZD": 22300, "PayMethod_SNTZD": "Debit Card", "City_SNTZD": "Chicago", "State_SNTZD": "IL", "salesperson": "George Bell", "DeliveryStatus_SNTZD": "Shipped"}, {"sale_id": 15, "SaleDate_SNTZD": "2024-09-02", "customer_name": "Mia Hernandez", "PorscheModel_SNTZD": "Macan GTS", "ModelYear_SNTZD": 2024, "SalesPrice_SNTZD": 95000.0, "VehicleMileage_SNTZD": 3500, "PayMethod_SNTZD": "Financing", "City_SNTZD": "Phoenix", "State_SNTZD": "AZ", "salesperson": "Helen Brooks", "DeliveryStatus_SNTZD": "In Transit"}, {"sale_id": 16, "SaleDate_SNTZD": "2024-09-17", "customer_name": "James Lopez", "PorscheModel_SNTZD": "Taycan Turbo", "ModelYear_SNTZD": 2023, "SalesPrice_SNTZD": 153200.5, "VehicleMileage_SNTZD": 11, "PayMethod_SNTZD": "ACH Payment", "City_SNTZD": "Dallas", "State_SNTZD": "TX", "salesperson": "samuel price", "DeliveryStatus_SNTZD": "Delivered"}, {"sale_id": 17, "SaleDate_SNTZD": "INVALID", "customer_name": "Charlotte Young", "PorscheModel_SNTZD": "911 GT3", "ModelYear_SNTZD": 2024, "SalesPrice_SNTZD": 241000.0, "VehicleMileage_SNTZD": 750, "PayMethod_SNTZD": "Wire Transfer", "City_SNTZD": "Las Vegas", "State_SNTZD": "NV", "salesperson": "PETER Ford", "DeliveryStatus_SNTZD": "Pending"}, {"sale_id": 18, "SaleDate_SNTZD": "2024-05-11", "customer_name": "Benjamin Allen", "PorscheModel_SNTZD": "Panamera Turbo S", "ModelYear_SNTZD": 2022, "SalesPrice_SNTZD": 132000.0, "VehicleMileage_SNTZD": 19250, "PayMethod_SNTZD": "Cash", "City_SNTZD": "San Jose", "State_SNTZD": "CA", "salesperson": "Angela Green", "DeliveryStatus_SNTZD": "Delivered"}, {"sale_id": 19, "SaleDate_SNTZD": "2024-12-12", "customer_name": "Amelia King", "PorscheModel_SNTZD": "Cayenne Turbo GT", "ModelYear_SNTZD": 2024, "SalesPrice_SNTZD": 188000.0, "VehicleMileage_SNTZD": 2100, "PayMethod_SNTZD": "Crypto Payment", "City_SNTZD": "Houston", "State_SNTZD": "TX", "salesperson": "Victor Stone", "DeliveryStatus_SNTZD": "Awaiting Delivery"}, {"sale_id": 20, "SaleDate_SNTZD": "2024-12-25", "customer_name": "Lucas Wright", "PorscheModel_SNTZD": "911 Carrera Cabriolet", "ModelYear_SNTZD": 2023, "SalesPrice_SNTZD": 127800.0, "VehicleMileage_SNTZD": 12000, "PayMethod_SNTZD": "Credit Card", "City_SNTZD": "Atlanta", "State_SNTZD": "GA", "salesperson": "rachel turner", "DeliveryStatus_SNTZD": "Delivered"}, {"sale_id": 21, "SaleDate_SNTZD": "2025-01-06", "customer_name": "Harper Scott", "PorscheModel_SNTZD": "Macan", "ModelYear_SNTZD": 2021, "SalesPrice_SNTZD": 58900.0, "VehicleMileage_SNTZD": 33700, "PayMethod_SNTZD": "Bank Transfer", "City_SNTZD": "Orlando", "State_SNTZD": "FL", "salesperson": "Chris Moore", "DeliveryStatus_SNTZD": "Pending"}, {"sale_id": 22, "SaleDate_SNTZD": "INVALID", "customer_name": "Henry Torres", "PorscheModel_SNTZD": "718 Spyder RS", "ModelYear_SNTZD": 2024, "SalesPrice_SNTZD": 164000.0, "VehicleMileage_SNTZD": 900, "PayMethod_SNTZD": "Financing", "City_SNTZD": "Portland", "State_SNTZD": "OR", "salesperson": "LAURA Hill", "DeliveryStatus_SNTZD": "In Transit"}, {"sale_id": 23, "SaleDate_SNTZD": "2025-02-14", "customer_name": "Evelyn Nguyen", "PorscheModel_SNTZD": "Taycan Cross Turismo", "ModelYear_SNTZD": 2023, "SalesPrice_SNTZD": 118500.0, "VehicleMileage_SNTZD": 7800, "PayMethod_SNTZD": "Wire Transfer", "City_SNTZD": "Charlotte", "State_SNTZD": "NC", "salesperson": "Martin Young", "DeliveryStatus_SNTZD": "Delivered"}, {"sale_id": 24, "SaleDate_SNTZD": "INVALID", "customer_name": "Alexander Flores", "PorscheModel_SNTZD": "Cayenne S", "ModelYear_SNTZD": 2022, "SalesPrice_SNTZD": 91300.0, "VehicleMileage_SNTZD": 16000, "PayMethod_SNTZD": "Credit Card", "City_SNTZD": "Nashville", "State_SNTZD": "TN", "salesperson": "Diana Cooper", "DeliveryStatus_SNTZD": "Pending"}, {"sale_id": 25, "SaleDate_SNTZD": "2025-03-21", "customer_name": "Abigail Carter", "PorscheModel_SNTZD": "911 Targa 4S", "ModelYear_SNTZD": 2024, "SalesPrice_SNTZD": 158750.0, "VehicleMileage_SNTZD": 2500, "PayMethod_SNTZD": "Lease", "City_SNTZD": "Minneapolis", "State_SNTZD": "MN", "salesperson": "Steve Gray", "DeliveryStatus_SNTZD": "Delivered"}, {"sale_id": 26, "SaleDate_SNTZD": "2025-03-28", "customer_name": "Jack Mitchell", "PorscheModel_SNTZD": "Panamera", "ModelYear_SNTZD": 2020, "SalesPrice_SNTZD": 72000.0, "VehicleMileage_SNTZD": 49000, "PayMethod_SNTZD": "Bank Transfer", "City_SNTZD": "Philadelphia", "State_SNTZD": "PA", "salesperson": "Olivia Ross", "DeliveryStatus_SNTZD": "Cancelled"}, {"sale_id": 27, "SaleDate_SNTZD": "2025-04-09", "customer_name": "Emily Perez", "PorscheModel_SNTZD": "Macan Electric", "ModelYear_SNTZD": 2025, "SalesPrice_SNTZD": 86500.0, "VehicleMileage_SNTZD": 0, "PayMethod_SNTZD": "Wire Transfer", "City_SNTZD": "San Antonio", "State_SNTZD": "TX", "salesperson": "Patrick Wood", "DeliveryStatus_SNTZD": "Delivered"}, {"sale_id": 28, "SaleDate_SNTZD": "INVALID", "customer_name": "William Roberts", "PorscheModel_SNTZD": "911 Dakar", "ModelYear_SNTZD": 2024, "SalesPrice_SNTZD": 270000.0, "VehicleMileage_SNTZD": 1050, "PayMethod_SNTZD": "Cash", "City_SNTZD": "Salt Lake City", "State_SNTZD": "UT", "salesperson": "Karen Diaz", "DeliveryStatus_SNTZD": "Awaiting Pickup"}, {"sale_id": 29, "SaleDate_SNTZD": "2025-05-12", "customer_name": "Sofia Turner", "PorscheModel_SNTZD": "Taycan GTS", "ModelYear_SNTZD": 2023, "SalesPrice_SNTZD": 139000.0, "VehicleMileage_SNTZD": 6250, "PayMethod_SNTZD": "Financing", "City_SNTZD": "Raleigh", "State_SNTZD": "NC", "salesperson": "Justin Cox", "DeliveryStatus_SNTZD": "In Transit"}, {"sale_id": 30, "SaleDate_SNTZD": "2025-06-18", "customer_name": "Mason Phillips", "PorscheModel_SNTZD": "Cayenne", "ModelYear_SNTZD": 2021, "SalesPrice_SNTZD": 76800.0, "VehicleMileage_SNTZD": 38400, "PayMethod_SNTZD": "Credit Card", "City_SNTZD": "Detroit", "State_SNTZD": "MI", "salesperson": "Betty Ward", "DeliveryStatus_SNTZD": "Delivered"}, {"sale_id": 31, "SaleDate_SNTZD": "INVALID", "customer_name": "Ella Campbell", "PorscheModel_SNTZD": "718 Cayman GT4 RS", "ModelYear_SNTZD": 2024, "SalesPrice_SNTZD": 173600.0, "VehicleMileage_SNTZD": 400, "PayMethod_SNTZD": "Wire Transfer", "City_SNTZD": "Columbus", "State_SNTZD": "OH", "salesperson": "Gary Reed", "DeliveryStatus_SNTZD": "Pending"}, {"sale_id": 32, "SaleDate_SNTZD": "2025-07-07", "customer_name": "Logan Parker", "PorscheModel_SNTZD": "911 Carrera GTS", "ModelYear_SNTZD": 2022, "SalesPrice_SNTZD": 119900.0, "VehicleMileage_SNTZD": 13600, "PayMethod_SNTZD": "Cash", "City_SNTZD": "Indianapolis", "State_SNTZD": "IN", "salesperson": "maria foster", "DeliveryStatus_SNTZD": "Delivered"}, {"sale_id": 33, "SaleDate_SNTZD": "2025-07-22", "customer_name": "Grace Evans", "PorscheModel_SNTZD": "Panamera 4 E-Hybrid", "ModelYear_SNTZD": 2023, "SalesPrice_SNTZD": 109250.0, "VehicleMileage_SNTZD": 8900, "PayMethod_SNTZD": "Lease", "City_SNTZD": "Fort Worth", "State_SNTZD": "TX", "salesperson": "Harold Bennett", "DeliveryStatus_SNTZD": "In Transit"}, {"sale_id": 34, "SaleDate_SNTZD": "2025-08-14", "customer_name": "Jacob Edwards", "PorscheModel_SNTZD": "Macan T", "ModelYear_SNTZD": 2022, "SalesPrice_SNTZD": 82000.0, "VehicleMileage_SNTZD": 21750, "PayMethod_SNTZD": "Wire Transfer", "City_SNTZD": "Jacksonville", "State_SNTZD": "FL", "salesperson": "Teresa Cook", "DeliveryStatus_SNTZD": "Delivered"}, {"sale_id": 35, "SaleDate_SNTZD": "2025-09-01", "customer_name": "Victoria Collins", "PorscheModel_SNTZD": "Taycan Turbo S", "ModelYear_SNTZD": 2025, "SalesPrice_SNTZD": 214000.0, "VehicleMileage_SNTZD": 0, "PayMethod_SNTZD": "Crypto Payment", "City_SNTZD": "San Diego", "State_SNTZD": "CA", "salesperson": "Frank Morgan", "DeliveryStatus_SNTZD": "Pending Review"}, {"sale_id": 36, "SaleDate_SNTZD": "INVALID", "customer_name": "Andrew Simmons", "PorscheModel_SNTZD": "911 Carrera", "ModelYear_SNTZD": 2024, "SalesPrice_SNTZD": 124500.0, "VehicleMileage_SNTZD": 4800, "PayMethod_SNTZD": "Credit Card", "City_SNTZD": "Tampa", "State_SNTZD": "FL", "salesperson": "natalie", "DeliveryStatus_SNTZD": "Delivered"}, {"sale_id": 37, "SaleDate_SNTZD": "2025-09-18", "customer_name": "Chloe Bennett", "PorscheModel_SNTZD": "Cayenne S", "ModelYear_SNTZD": 2023, "SalesPrice_SNTZD": 98200.0, "VehicleMileage_SNTZD": 12200, "PayMethod_SNTZD": "Bank Transfer", "City_SNTZD": "Sacramento", "State_SNTZD": "CA", "salesperson": "ERIC woods", "DeliveryStatus_SNTZD": "Pending"}, {"sale_id": 38, "SaleDate_SNTZD": "2025-10-04", "customer_name": "Ryan-Cooper", "PorscheModel_SNTZD": "Macan", "ModelYear_SNTZD": 2022, "SalesPrice_SNTZD": 67500.0, "VehicleMileage_SNTZD": 24100, "PayMethod_SNTZD": "Financing", "City_SNTZD": "Cleveland", "State_SNTZD": "OH", "salesperson": "Patricia Fox", "DeliveryStatus_SNTZD": "Delivered"}, {"sale_id": 39, "SaleDate_SNTZD": "2025-10-12", "customer_name": "Hannah Reed", "PorscheModel_SNTZD": "Taycan", "ModelYear_SNTZD": 2025, "SalesPrice_SNTZD": 116900.0, "VehicleMileage_SNTZD": 0, "PayMethod_SNTZD": "Wire Transfer", "City_SNTZD": "Milwaukee", "State_SNTZD": "WI", "salesperson": "alan price", "DeliveryStatus_SNTZD": "In Transit"}, {"sale_id": 40, "SaleDate_SNTZD": "2025-10-29", "customer_name": "Dylan Parker", "PorscheModel_SNTZD": "Panamera 4S", "ModelYear_SNTZD": 2024, "SalesPrice_SNTZD": 112000.0, "VehicleMileage_SNTZD": 10, "PayMethod_SNTZD": "Cash", "City_SNTZD": "Kansas City", "State_SNTZD": "MO", "salesperson": "Sandra Hill", "DeliveryStatus_SNTZD": "Delivered"}, {"sale_id": 41, "SaleDate_SNTZD": "2025-02-11", "customer_name": "Lily Coleman", "PorscheModel_SNTZD": "718 Boxster", "ModelYear_SNTZD": 2021, "SalesPrice_SNTZD": 74000.0, "VehicleMileage_SNTZD": 31000, "PayMethod_SNTZD": "Debit Card", "City_SNTZD": "Omaha", "State_SNTZD": "NE", "salesperson": "Victor Lee", "DeliveryStatus_SNTZD": "Cancelled"}, {"sale_id": 42, "SaleDate_SNTZD": "2025-11-16", "customer_name": "Nathan Hughes", "PorscheModel_SNTZD": "911 Turbo", "ModelYear_SNTZD": 2024, "SalesPrice_SNTZD": 198300.0, "VehicleMileage_SNTZD": 2400, "PayMethod_SNTZD": "Wire Transfer", "City_SNTZD": "Albuquerque", "State_SNTZD": "NM", "salesperson": "monica", "DeliveryStatus_SNTZD": "Awaiting Delivery"}, {"sale_id": 43, "SaleDate_SNTZD": "INVALID", "customer_name": "Zoe Foster", "PorscheModel_SNTZD": "Cayenne Coupe", "ModelYear_SNTZD": 2023, "SalesPrice_SNTZD": 103750.0, "VehicleMileage_SNTZD": 6773, "PayMethod_SNTZD": "Wire Transfer", "City_SNTZD": "Tucson", "State_SNTZD": "AZ", "salesperson": "Gregory Adams", "DeliveryStatus_SNTZD": "Pending Approval"}, {"sale_id": 44, "SaleDate_SNTZD": "INVALID", "customer_name": "Caleb Ward", "PorscheModel_SNTZD": "Macan GTS", "ModelYear_SNTZD": 2024, "SalesPrice_SNTZD": 93600.0, "VehicleMileage_SNTZD": 5800, "PayMethod_SNTZD": "Financing", "City_SNTZD": "Fresno", "State_SNTZD": "CA", "salesperson": "Laura West", "DeliveryStatus_SNTZD": "Shipped"}, {"sale_id": 45, "SaleDate_SNTZD": "2025-12-07", "customer_name": "Stella Brooks", "PorscheModel_SNTZD": "Taycan 4S", "ModelYear_SNTZD": 2025, "SalesPrice_SNTZD": 129000.0, "VehicleMileage_SNTZD": 0, "PayMethod_SNTZD": "ACH Payment", "City_SNTZD": "Virginia Beach", "State_SNTZD": "VA", "salesperson": "Henry King", "DeliveryStatus_SNTZD": "In Transit"}, {"sale_id": 46, "SaleDate_SNTZD": "2025-12-22", "customer_name": "Owen Bryant", "PorscheModel_SNTZD": "Panamera Turbo", "ModelYear_SNTZD": 2022, "SalesPrice_SNTZD": 136000.0, "VehicleMileage_SNTZD": 18400, "PayMethod_SNTZD": "Credit Card", "City_SNTZD": "Colorado Springs", "State_SNTZD": "CO", "salesperson": "amber clark", "DeliveryStatus_SNTZD": "Delivered"}, {"sale_id": 47, "SaleDate_SNTZD": "INVALID", "customer_name": "Nora Simmons", "PorscheModel_SNTZD": "911 GT3 RS", "ModelYear_SNTZD": 2024, "SalesPrice_SNTZD": 286500.0, "VehicleMileage_SNTZD": 700, "PayMethod_SNTZD": "Wire Transfer", "City_SNTZD": "Arlington", "State_SNTZD": "TX", "salesperson": "PETER Lane", "DeliveryStatus_SNTZD": "Pending"}, {"sale_id": 48, "SaleDate_SNTZD": "2026-01-08", "customer_name": "Isaac Butler", "PorscheModel_SNTZD": "Cayenne E-Hybrid", "ModelYear_SNTZD": 2023, "SalesPrice_SNTZD": 92800.0, "VehicleMileage_SNTZD": 15000, "PayMethod_SNTZD": "Lease", "City_SNTZD": "Bakersfield", "State_SNTZD": "CA", "salesperson": "Grace Morris", "DeliveryStatus_SNTZD": "Delivered"}, {"sale_id": 49, "SaleDate_SNTZD": "2026-01-15", "customer_name": "Leah Henderson", "PorscheModel_SNTZD": "Macan T", "ModelYear_SNTZD": 2022, "SalesPrice_SNTZD": 72400.0, "VehicleMileage_SNTZD": 19750, "PayMethod_SNTZD": "Cash", "City_SNTZD": "Mesa", "State_SNTZD": "AZ", "salesperson": "Kyle Perry", "DeliveryStatus_SNTZD": "Awaiting Pickup"}, {"sale_id": 50, "SaleDate_SNTZD": "2026-01-28", "customer_name": "Christian Bailey", "PorscheModel_SNTZD": "Taycan Turbo", "ModelYear_SNTZD": 2025, "SalesPrice_SNTZD": 158500.0, "VehicleMileage_SNTZD": 3200, "PayMethod_SNTZD": "Crypto Payment", "City_SNTZD": "Atlanta", "State_SNTZD": "GA", "salesperson": "megan reed", "DeliveryStatus_SNTZD": "Delivered"}, {"sale_id": 51, "SaleDate_SNTZD": "2026-02-03", "customer_name": "Audrey Russell", "PorscheModel_SNTZD": "718 Cayman", "ModelYear_SNTZD": 2021, "SalesPrice_SNTZD": 69900.0, "VehicleMileage_SNTZD": 27600, "PayMethod_SNTZD": "Bank Transfer", "City_SNTZD": "Long Beach", "State_SNTZD": "CA", "salesperson": "Carl Simmons", "DeliveryStatus_SNTZD": "Pending"}, {"sale_id": 52, "SaleDate_SNTZD": "INVALID", "customer_name": "Hunter Griffin", "PorscheModel_SNTZD": "911 Targa 4", "ModelYear_SNTZD": 2024, "SalesPrice_SNTZD": 141250.0, "VehicleMileage_SNTZD": 2100, "PayMethod_SNTZD": "Financing", "City_SNTZD": "Oakland", "State_SNTZD": "CA", "salesperson": "LINDA cole", "DeliveryStatus_SNTZD": "In Transit"}, {"sale_id": 53, "SaleDate_SNTZD": "2026-02-19", "customer_name": "Scarlett Diaz", "PorscheModel_SNTZD": "Panamera", "ModelYear_SNTZD": 2020, "SalesPrice_SNTZD": 71500.0, "VehicleMileage_SNTZD": 52000, "PayMethod_SNTZD": "Wire Transfer", "City_SNTZD": "Tulsa", "State_SNTZD": "OK", "salesperson": "Martin Brooks", "DeliveryStatus_SNTZD": "Delivered"}, {"sale_id": 54, "SaleDate_SNTZD": "2026-02-25", "customer_name": "Eli Jenkins", "PorscheModel_SNTZD": "Cayenne Turbo", "ModelYear_SNTZD": 2023, "SalesPrice_SNTZD": 146800.0, "VehicleMileage_SNTZD": 11300, "PayMethod_SNTZD": "Credit Card", "City_SNTZD": "Wichita", "State_SNTZD": "KS", "salesperson": "Diana Long", "DeliveryStatus_SNTZD": "Pending"}, {"sale_id": 55, "SaleDate_SNTZD": "2026-03-01", "customer_name": "Madison Powell", "PorscheModel_SNTZD": "Macan Electric", "ModelYear_SNTZD": 2025, "SalesPrice_SNTZD": 89700.0, "VehicleMileage_SNTZD": 0, "PayMethod_SNTZD": "Lease", "City_SNTZD": "New Orleans", "State_SNTZD": "LA", "salesperson": "Steve Ross", "DeliveryStatus_SNTZD": "Delivered"}, {"sale_id": 56, "SaleDate_SNTZD": "2026-03-14", "customer_name": "Adrian Sanders", "PorscheModel_SNTZD": "911 Carrera S", "ModelYear_SNTZD": 2022, "SalesPrice_SNTZD": 104600.0, "VehicleMileage_SNTZD": 15900, "PayMethod_SNTZD": "Bank Transfer", "City_SNTZD": "Honolulu", "State_SNTZD": "HI", "salesperson": "Olivia Cruz", "DeliveryStatus_SNTZD": "Cancelled"}, {"sale_id": 57, "SaleDate_SNTZD": "INVALID", "customer_name": "Penelope Barnes", "PorscheModel_SNTZD": "Taycan GTS", "ModelYear_SNTZD": 2024, "SalesPrice_SNTZD": 142000.0, "VehicleMileage_SNTZD": 6600, "PayMethod_SNTZD": "Wire Transfer", "City_SNTZD": "Anaheim", "State_SNTZD": "CA", "salesperson": "Patrick Wood", "DeliveryStatus_SNTZD": "Delivered"}, {"sale_id": 58, "SaleDate_SNTZD": "2026-04-08", "customer_name": "Nolan Fisher", "PorscheModel_SNTZD": "Cayenne", "ModelYear_SNTZD": 2021, "SalesPrice_SNTZD": 78400.0, "VehicleMileage_SNTZD": 40250, "PayMethod_SNTZD": "Cash", "City_SNTZD": "Henderson", "State_SNTZD": "NV", "salesperson": "Karen Stone", "DeliveryStatus_SNTZD": "Awaiting Review"}, {"sale_id": 59, "SaleDate_SNTZD": "INVALID", "customer_name": "Layla Marshall", "PorscheModel_SNTZD": "718 Spyder RS", "ModelYear_SNTZD": 2025, "SalesPrice_SNTZD": 169000.0, "VehicleMileage_SNTZD": 850, "PayMethod_SNTZD": "Financing", "City_SNTZD": "Lexington", "State_SNTZD": "KY", "salesperson": "justin fox", "DeliveryStatus_SNTZD": "In Transit"}, {"sale_id": 60, "SaleDate_SNTZD": "2026-04-21", "customer_name": "Gabriel Owens", "PorscheModel_SNTZD": "911 Dakar", "ModelYear_SNTZD": 2024, "SalesPrice_SNTZD": 268900.0, "VehicleMileage_SNTZD": 1400, "PayMethod_SNTZD": "Credit Card", "City_SNTZD": "Riverside", "State_SNTZD": "CA", "salesperson": "Betty James", "DeliveryStatus_SNTZD": "Delivered"}, {"sale_id": 61, "SaleDate_SNTZD": "2026-04-29", "customer_name": "Victoria Hart", "PorscheModel_SNTZD": "Panamera 4", "ModelYear_SNTZD": 2023, "SalesPrice_SNTZD": 101300.0, "VehicleMileage_SNTZD": 12700, "PayMethod_SNTZD": "Wire Transfer", "City_SNTZD": "Corpus Christi", "State_SNTZD": "TX", "salesperson": "Gary Price", "DeliveryStatus_SNTZD": "Pending"}, {"sale_id": 62, "SaleDate_SNTZD": "2026-05-05", "customer_name": "Julian Stone", "PorscheModel_SNTZD": "Macan S", "ModelYear_SNTZD": 2021, "SalesPrice_SNTZD": 66750.0, "VehicleMileage_SNTZD": 29800, "PayMethod_SNTZD": "Cash", "City_SNTZD": "St. Louis", "State_SNTZD": "MO", "salesperson": "maria green", "DeliveryStatus_SNTZD": "Delivered"}, {"sale_id": 63, "SaleDate_SNTZD": "2026-05-14", "customer_name": "Brooklyn Webb", "PorscheModel_SNTZD": "Taycan Cross Turismo", "ModelYear_SNTZD": 2024, "SalesPrice_SNTZD": 127900.0, "VehicleMileage_SNTZD": 7500, "PayMethod_SNTZD": "Lease", "City_SNTZD": "Pittsburgh", "State_SNTZD": "PA", "salesperson": "Harold Young", "DeliveryStatus_SNTZD": "In Transit"}, {"sale_id": 64, "SaleDate_SNTZD": "2026-05-23", "customer_name": "Aaron Kim", "PorscheModel_SNTZD": "Cayenne Turbo GT", "ModelYear_SNTZD": 2025, "SalesPrice_SNTZD": 200000.0, "VehicleMileage_SNTZD": 1950, "PayMethod_SNTZD": "Wire Transfer", "City_SNTZD": "Cincinnati", "State_SNTZD": "OH", "salesperson": "Teresa Ward", "DeliveryStatus_SNTZD": "Delivered"}, {"sale_id": 65, "SaleDate_SNTZD": "2026-06-02", "customer_name": "Claire Watson", "PorscheModel_SNTZD": "911 Carrera Cabriolet", "ModelYear_SNTZD": 2023, "SalesPrice_SNTZD": 132000.0, "VehicleMileage_SNTZD": 8800, "PayMethod_SNTZD": "Crypto Payment", "City_SNTZD": "Anchorage", "State_SNTZD": "AK", "salesperson": "Frank Reed", "DeliveryStatus_SNTZD": "Pending Review"}, {"sale_id": 66, "SaleDate_SNTZD": "2026-06-15", "customer_name": "Sebastian Brooks", "PorscheModel_SNTZD": "718 Cayman GT4 RS", "ModelYear_SNTZD": 2024, "SalesPrice_SNTZD": 176400.0, "VehicleMileage_SNTZD": 600, "PayMethod_SNTZD": "Credit Card", "City_SNTZD": "Plano", "State_SNTZD": "TX", "salesperson": "Angela Moore", "DeliveryStatus_SNTZD": "Delivered"}, {"sale_id": 67, "SaleDate_SNTZD": "INVALID", "customer_name": "Bella Ramirez", "PorscheModel_SNTZD": "Panamera 4 E-Hybrid", "ModelYear_SNTZD": 2022, "SalesPrice_SNTZD": 108500.0, "VehicleMileage_SNTZD": 16200, "PayMethod_SNTZD": "Bank Transfer", "City_SNTZD": "Newark", "State_SNTZD": "NJ", "salesperson": "rachel west", "DeliveryStatus_SNTZD": "Cancelled"}, {"sale_id": 68, "SaleDate_SNTZD": "2026-07-07", "customer_name": "Miles Peterson", "PorscheModel_SNTZD": "Macan", "ModelYear_SNTZD": 2021, "SalesPrice_SNTZD": 59000.0, "VehicleMileage_SNTZD": 36000, "PayMethod_SNTZD": "Financing", "City_SNTZD": "Greensboro", "State_SNTZD": "NC", "salesperson": "Thomas Fox", "DeliveryStatus_SNTZD": "Awaiting Delivery"}, {"sale_id": 69, "SaleDate_SNTZD": "2026-07-20", "customer_name": "Skylar Rogers", "PorscheModel_SNTZD": "Taycan Turbo S", "ModelYear_SNTZD": 2025, "SalesPrice_SNTZD": 218000.0, "VehicleMileage_SNTZD": 0, "PayMethod_SNTZD": "Wire Transfer", "City_SNTZD": "Lincoln", "State_SNTZD": "NE", "salesperson": "LISA Dunn", "DeliveryStatus_SNTZD": "Pending"}, {"sale_id": 70, "SaleDate_SNTZD": "INVALID", "customer_name": "Dominic Kelly", "PorscheModel_SNTZD": "Cayenne S", "ModelYear_SNTZD": 2024, "SalesPrice_SNTZD": 99950.0, "VehicleMileage_SNTZD": 5300, "PayMethod_SNTZD": "Debit Card", "City_SNTZD": "Jersey City", "State_SNTZD": "NJ", "salesperson": "Brian Allen", "DeliveryStatus_SNTZD": "Delivered"}, {"sale_id": 71, "SaleDate_SNTZD": "2026-04-08", "customer_name": "Lucy Howard", "PorscheModel_SNTZD": "911 Carrera GTS", "ModelYear_SNTZD": 2024, "SalesPrice_SNTZD": 121750.0, "VehicleMileage_SNTZD": 5872, "PayMethod_SNTZD": "Credit Card", "City_SNTZD": "Chandler", "State_SNTZD": "AZ", "salesperson": "George Hall", "DeliveryStatus_SNTZD": "Delivered"}, {"sale_id": 72, "SaleDate_SNTZD": "2026-08-18", "customer_name": "Everett Cox", "PorscheModel_SNTZD": "718 Boxster GTS", "ModelYear_SNTZD": 2023, "SalesPrice_SNTZD": 91500.0, "VehicleMileage_SNTZD": 13300, "PayMethod_SNTZD": "Lease", "City_SNTZD": "Reno", "State_SNTZD": "NV", "salesperson": "Helen King", "DeliveryStatus_SNTZD": "Shipped"}, {"sale_id": 73, "SaleDate_SNTZD": "2026-08-31", "customer_name": "Maya Rivera", "PorscheModel_SNTZD": "Panamera Turbo S", "ModelYear_SNTZD": 2022, "SalesPrice_SNTZD": 134000.0, "VehicleMileage_SNTZD": 20100, "PayMethod_SNTZD": "Wire Transfer", "City_SNTZD": "Buffalo", "State_SNTZD": "NY", "salesperson": "samuel price", "DeliveryStatus_SNTZD": "In Transit"}, {"sale_id": 74, "SaleDate_SNTZD": "2026-09-09", "customer_name": "Connor Ward", "PorscheModel_SNTZD": "Macan GTS", "ModelYear_SNTZD": 2024, "SalesPrice_SNTZD": 96800.0, "VehicleMileage_SNTZD": 0, "PayMethod_SNTZD": "ACH Payment", "City_SNTZD": "Durham", "State_SNTZD": "NC", "salesperson": "Peter Ford", "DeliveryStatus_SNTZD": "Delivered"}, {"sale_id": 75, "SaleDate_SNTZD": "2026-09-17", "customer_name": "Eliana Bell", "PorscheModel_SNTZD": "Taycan 4S", "ModelYear_SNTZD": 2025, "SalesPrice_SNTZD": 131600.0, "VehicleMileage_SNTZD": 2900, "PayMethod_SNTZD": "Wire Transfer", "City_SNTZD": "Laredo", "State_SNTZD": "TX", "salesperson": "Angela Green", "DeliveryStatus_SNTZD": "Pending Approval"}, {"sale_id": 76, "SaleDate_SNTZD": "2026-09-28", "customer_name": "Cameron Murphy", "PorscheModel_SNTZD": "Cayenne E-Hybrid", "ModelYear_SNTZD": 2023, "SalesPrice_SNTZD": 94300.0, "VehicleMileage_SNTZD": 13100, "PayMethod_SNTZD": "Cash", "City_SNTZD": "Madison", "State_SNTZD": "WI", "salesperson": "Victor Stone", "DeliveryStatus_SNTZD": "Delivered"}, {"sale_id": 77, "SaleDate_SNTZD": "2026-10-06", "customer_name": "Ariana Cook", "PorscheModel_SNTZD": "911 Turbo S", "ModelYear_SNTZD": 2025, "SalesPrice_SNTZD": 242000.0, "VehicleMileage_SNTZD": 1100, "PayMethod_SNTZD": "Crypto Payment", "City_SNTZD": "Lubbock", "State_SNTZD": "TX", "salesperson": "Rachel Turner", "DeliveryStatus_SNTZD": "Awaiting Pickup"}, {"sale_id": 78, "SaleDate_SNTZD": "2026-10-16", "customer_name": "Wesley Morgan", "PorscheModel_SNTZD": "718 Cayman S", "ModelYear_SNTZD": 2022, "SalesPrice_SNTZD": 82750.0, "VehicleMileage_SNTZD": 22500, "PayMethod_SNTZD": "Credit Card", "City_SNTZD": "Toledo", "State_SNTZD": "OH", "salesperson": "Chris Moore", "DeliveryStatus_SNTZD": "Cancelled"}, {"sale_id": 79, "SaleDate_SNTZD": "2026-10-29", "customer_name": "Naomi Peterson", "PorscheModel_SNTZD": "Macan Electric", "ModelYear_SNTZD": 2026, "SalesPrice_SNTZD": 91300.0, "VehicleMileage_SNTZD": 0, "PayMethod_SNTZD": "Wire Transfer", "City_SNTZD": "Irvine", "State_SNTZD": "CA", "salesperson": "LAURA Hill", "DeliveryStatus_SNTZD": "Delivered"}, {"sale_id": 80, "SaleDate_SNTZD": "2026-11-03", "customer_name": "Jason Perry", "PorscheModel_SNTZD": "Panamera", "ModelYear_SNTZD": 2021, "SalesPrice_SNTZD": 79900.0, "VehicleMileage_SNTZD": 44800, "PayMethod_SNTZD": "Financing", "City_SNTZD": "Garland", "State_SNTZD": "TX", "salesperson": "Martin Young", "DeliveryStatus_SNTZD": "Pending"}, {"sale_id": 81, "SaleDate_SNTZD": "INVALID", "customer_name": "Riley Flores", "PorscheModel_SNTZD": "Cayenne Coupe", "ModelYear_SNTZD": 2024, "SalesPrice_SNTZD": 111000.0, "VehicleMileage_SNTZD": 6700, "PayMethod_SNTZD": "Bank Transfer", "City_SNTZD": "Irving", "State_SNTZD": "TX", "salesperson": "Diana Cooper", "DeliveryStatus_SNTZD": "In Transit"}, {"sale_id": 82, "SaleDate_SNTZD": "2026-12-11", "customer_name": "Hazel Long", "PorscheModel_SNTZD": "911 Targa 4S", "ModelYear_SNTZD": 2023, "SalesPrice_SNTZD": 156500.0, "VehicleMileage_SNTZD": 4200, "PayMethod_SNTZD": "Cash", "City_SNTZD": "Chesapeake", "State_SNTZD": "VA", "salesperson": "Steve Gray", "DeliveryStatus_SNTZD": "Delivered"}, {"sale_id": 83, "SaleDate_SNTZD": "2026-12-24", "customer_name": "Easton Bailey", "PorscheModel_SNTZD": "Taycan", "ModelYear_SNTZD": 2025, "SalesPrice_SNTZD": 119900.0, "VehicleMileage_SNTZD": 1250, "PayMethod_SNTZD": "Lease", "City_SNTZD": "Scottsdale", "State_SNTZD": "AZ", "salesperson": "Olivia Ross", "DeliveryStatus_SNTZD": "Pending"}, {"sale_id": 84, "SaleDate_SNTZD": "INVALID", "customer_name": "Aurora Cooper", "PorscheModel_SNTZD": "Macan T", "ModelYear_SNTZD": 2022, "SalesPrice_SNTZD": 73200.0, "VehicleMileage_SNTZD": 18600, "PayMethod_SNTZD": "Wire Transfer", "City_SNTZD": "Norfolk", "State_SNTZD": "VA", "salesperson": "Patrick Wood", "DeliveryStatus_SNTZD": "Delivered"}, {"sale_id": 85, "SaleDate_SNTZD": "2026-12-28", "customer_name": "Colton Richardson", "PorscheModel_SNTZD": "911 GT3", "ModelYear_SNTZD": 2024, "SalesPrice_SNTZD": 224000.0, "VehicleMileage_SNTZD": 3000, "PayMethod_SNTZD": "Wire Transfer", "City_SNTZD": "Boise", "State_SNTZD": "ID", "salesperson": "Karen Diaz", "DeliveryStatus_SNTZD": "Awaiting Delivery"}, {"sale_id": 86, "SaleDate_SNTZD": "2027-01-15", "customer_name": "Mason Stewart", "PorscheModel_SNTZD": "911 Carrera", "ModelYear_SNTZD": 2024, "SalesPrice_SNTZD": 126900.0, "VehicleMileage_SNTZD": 7200, "PayMethod_SNTZD": "Credit Card", "City_SNTZD": "Orlando", "State_SNTZD": "FL", "salesperson": "kevin brown", "DeliveryStatus_SNTZD": "Delivered"}, {"sale_id": 87, "SaleDate_SNTZD": "2027-01-29", "customer_name": "Harper Reed", "PorscheModel_SNTZD": "Cayenne", "ModelYear_SNTZD": 2023, "SalesPrice_SNTZD": 84500.0, "VehicleMileage_SNTZD": 21400, "PayMethod_SNTZD": "Bank Transfer", "City_SNTZD": "San Jose", "State_SNTZD": "CA", "salesperson": "AMANDA Lee", "DeliveryStatus_SNTZD": "Pending"}, {"sale_id": 88, "SaleDate_SNTZD": "2027-02-11", "customer_name": "Tyler-Morris", "PorscheModel_SNTZD": "Macan S", "ModelYear_SNTZD": 2022, "SalesPrice_SNTZD": 69800.0, "VehicleMileage_SNTZD": 26300, "PayMethod_SNTZD": "Financing", "City_SNTZD": "Tampa", "State_SNTZD": "FL", "salesperson": "Brian Hall", "DeliveryStatus_SNTZD": "Delivered"}, {"sale_id": 89, "SaleDate_SNTZD": "INVALID", "customer_name": "Natalie Brooks", "PorscheModel_SNTZD": "Taycan 4S", "ModelYear_SNTZD": 2025, "SalesPrice_SNTZD": 132700.0, "VehicleMileage_SNTZD": 0, "PayMethod_SNTZD": "Wire Transfer", "City_SNTZD": "Denver", "State_SNTZD": "CO", "salesperson": "jessica white", "DeliveryStatus_SNTZD": "In Transit"}, {"sale_id": 90, "SaleDate_SNTZD": "2027-03-05", "customer_name": "Brandon Parker", "PorscheModel_SNTZD": "Panamera", "ModelYear_SNTZD": 2021, "SalesPrice_SNTZD": 81000.0, "VehicleMileage_SNTZD": 42, "PayMethod_SNTZD": "Cash", "City_SNTZD": "Austin", "State_SNTZD": "TX", "salesperson": "Thomas King", "DeliveryStatus_SNTZD": "Delivered"}, {"sale_id": 91, "SaleDate_SNTZD": "2027-03-18", "customer_name": "Lauren Foster", "PorscheModel_SNTZD": "718 Cayman", "ModelYear_SNTZD": 2023, "SalesPrice_SNTZD": 78900.0, "VehicleMileage_SNTZD": 17500, "PayMethod_SNTZD": "Debit Card", "City_SNTZD": "Seattle", "State_SNTZD": "WA", "salesperson": "Victor Lee", "DeliveryStatus_SNTZD": "Cancelled"}, {"sale_id": 92, "SaleDate_SNTZD": "2027-04-02", "customer_name": "Adam Hughes", "PorscheModel_SNTZD": "911 Turbo S", "ModelYear_SNTZD": 2026, "SalesPrice_SNTZD": 249300.0, "VehicleMileage_SNTZD": 900, "PayMethod_SNTZD": "Wire Transfer", "City_SNTZD": "Boston", "State_SNTZD": "MA", "salesperson": "monica green", "DeliveryStatus_SNTZD": "Awaiting Delivery"}, {"sale_id": 93, "SaleDate_SNTZD": "INVALID", "customer_name": "Julia Coleman", "PorscheModel_SNTZD": "Cayenne Coupe", "ModelYear_SNTZD": 2024, "SalesPrice_SNTZD": 108750.0, "VehicleMileage_SNTZD": 5530, "PayMethod_SNTZD": "Wire Transfer", "City_SNTZD": "Phoenix", "State_SNTZD": "AZ", "salesperson": "Gregory Adams", "DeliveryStatus_SNTZD": "Pending Approval"}, {"sale_id": 94, "SaleDate_SNTZD": "INVALID", "customer_name": "Caleb Simmons", "PorscheModel_SNTZD": "Macan Electric", "ModelYear_SNTZD": 2026, "SalesPrice_SNTZD": 92600.0, "VehicleMileage_SNTZD": 0, "PayMethod_SNTZD": "Financing", "City_SNTZD": "Chicago", "State_SNTZD": "IL", "salesperson": "Laura West", "DeliveryStatus_SNTZD": "Shipped"}, {"sale_id": 95, "SaleDate_SNTZD": "2027-05-12", "customer_name": "Ariana Price", "PorscheModel_SNTZD": "Taycan Turbo", "ModelYear_SNTZD": 2025, "SalesPrice_SNTZD": 164000.0, "VehicleMileage_SNTZD": 0, "PayMethod_SNTZD": "ACH Payment", "City_SNTZD": "Dallas", "State_SNTZD": "TX", "salesperson": "Henry King", "DeliveryStatus_SNTZD": "In Transit"}, {"sale_id": 96, "SaleDate_SNTZD": "2027-05-27", "customer_name": "Owen Rivera", "PorscheModel_SNTZD": "Panamera 4S", "ModelYear_SNTZD": 2024, "SalesPrice_SNTZD": 119000.0, "VehicleMileage_SNTZD": 13400, "PayMethod_SNTZD": "Credit Card", "City_SNTZD": "San Francisco", "State_SNTZD": "CA", "salesperson": "amber clark", "DeliveryStatus_SNTZD": "Delivered"}, {"sale_id": 97, "SaleDate_SNTZD": "INVALID", "customer_name": "Nora Bennett", "PorscheModel_SNTZD": "911 GT3", "ModelYear_SNTZD": 2026, "SalesPrice_SNTZD": 232500.0, "VehicleMileage_SNTZD": 1700, "PayMethod_SNTZD": "Wire Transfer", "City_SNTZD": "Las Vegas", "State_SNTZD": "NV", "salesperson": "PETER Lane", "DeliveryStatus_SNTZD": "Pending"}, {"sale_id": 98, "SaleDate_SNTZD": "2027-06-18", "customer_name": "Isaac Turner", "PorscheModel_SNTZD": "Cayenne E-Hybrid", "ModelYear_SNTZD": 2023, "SalesPrice_SNTZD": 96800.0, "VehicleMileage_SNTZD": 14000, "PayMethod_SNTZD": "Lease", "City_SNTZD": "Charlotte", "State_SNTZD": "NC", "salesperson": "Grace Morris", "DeliveryStatus_SNTZD": "Delivered"}, {"sale_id": 99, "SaleDate_SNTZD": "2027-07-03", "customer_name": "Leah Scott", "PorscheModel_SNTZD": "Macan T", "ModelYear_SNTZD": 2022, "SalesPrice_SNTZD": 74400.0, "VehicleMileage_SNTZD": 20750, "PayMethod_SNTZD": "Cash", "City_SNTZD": "Mesa", "State_SNTZD": "AZ", "salesperson": "Kyle Perry", "DeliveryStatus_SNTZD": "Awaiting Pickup"}, {"sale_id": 100, "SaleDate_SNTZD": "2027-07-22", "customer_name": "Christian Bailey", "PorscheModel_SNTZD": "Taycan GTS", "ModelYear_SNTZD": 2025, "SalesPrice_SNTZD": 148500.0, "VehicleMileage_SNTZD": 5200, "PayMethod_SNTZD": "Crypto Payment", "City_SNTZD": "Atlanta", "State_SNTZD": "GA", "salesperson": "megan reed", "DeliveryStatus_SNTZD": "Delivered"}, {"sale_id": 101, "SaleDate_SNTZD": "2027-08-08", "customer_name": "Audrey Russell", "PorscheModel_SNTZD": "718 Boxster", "ModelYear_SNTZD": 2021, "SalesPrice_SNTZD": 71900.0, "VehicleMileage_SNTZD": 29600, "PayMethod_SNTZD": "Bank Transfer", "City_SNTZD": "Long Beach", "State_SNTZD": "CA", "salesperson": "Carl Simmons", "DeliveryStatus_SNTZD": "Pending"}, {"sale_id": 102, "SaleDate_SNTZD": "INVALID", "customer_name": "Hunter Griffin", "PorscheModel_SNTZD": "911 Targa 4", "ModelYear_SNTZD": 2024, "SalesPrice_SNTZD": 143250.0, "VehicleMileage_SNTZD": 3100, "PayMethod_SNTZD": "Financing", "City_SNTZD": "Oakland", "State_SNTZD": "CA", "salesperson": "LINDA cole", "DeliveryStatus_SNTZD": "In Transit"}, {"sale_id": 103, "SaleDate_SNTZD": "2027-09-19", "customer_name": "Scarlett Diaz", "PorscheModel_SNTZD": "Panamera Turbo", "ModelYear_SNTZD": 2020, "SalesPrice_SNTZD": 137500.0, "VehicleMileage_SNTZD": 48000, "PayMethod_SNTZD": "Wire Transfer", "City_SNTZD": "Tulsa", "State_SNTZD": "OK", "salesperson": "Martin Brooks", "DeliveryStatus_SNTZD": "Delivered"}, {"sale_id": 104, "SaleDate_SNTZD": "2027-09-25", "customer_name": "Eli Jenkins", "PorscheModel_SNTZD": "Cayenne Turbo GT", "ModelYear_SNTZD": 2025, "SalesPrice_SNTZD": 204800.0, "VehicleMileage_SNTZD": 3300, "PayMethod_SNTZD": "Credit Card", "City_SNTZD": "Wichita", "State_SNTZD": "KS", "salesperson": "Diana Long", "DeliveryStatus_SNTZD": "Pending"}, {"sale_id": 105, "SaleDate_SNTZD": "2027-10-01", "customer_name": "Madison Powell", "PorscheModel_SNTZD": "911 Dakar", "ModelYear_SNTZD": 2024, "SalesPrice_SNTZD": 271700.0, "VehicleMileage_SNTZD": 1050, "PayMethod_SNTZD": "Lease", "City_SNTZD": "New Orleans", "State_SNTZD": "LA", "salesperson": "Steve Ross", "DeliveryStatus_SNTZD": "Delivered"}];
+
+const fields = {
+ model:"PorscheModel_SNTZD", year:"ModelYear_SNTZD", city:"City_SNTZD", pay:"PayMethod_SNTZD"
+};
+const $ = id => document.getElementById(id);
+const fmtInt = n => new Intl.NumberFormat("pt-BR").format(n);
+const money = n => new Intl.NumberFormat("pt-BR",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(n);
+
+function vals(field){
+  return [...new Set(DATA.map(x=>x[field]).filter(v=>v!==null && v!==undefined && v!==""))]
+    .sort((a,b)=> typeof a==="number" ? a-b : String(a).localeCompare(String(b)));
+}
+function populate(id, field){
+  const s=$(id); s.innerHTML='<option value="">Todos</option>';
+  vals(field).forEach(v=>s.innerHTML+=`<option value="${String(v).replaceAll('"','&quot;')}">${v}</option>`);
+}
+populate("model",fields.model);populate("year",fields.year);populate("city",fields.city);populate("pay",fields.pay);
+
+["model","year","city","pay"].forEach(id=>$(id).addEventListener("change",render));
+
+function filtered(){
+  return DATA.filter(r =>
+    (!$("model").value || String(r[fields.model])===$("model").value) &&
+    (!$("year").value || String(r[fields.year])===$("year").value) &&
+    (!$("city").value || String(r[fields.city])===$("city").value) &&
+    (!$("pay").value || String(r[fields.pay])===$("pay").value)
+  );
+}
+function countBy(arr,field){
+  const m={}; arr.forEach(r=>{const k=r[field]; if(k!==null&&k!==undefined)m[k]=(m[k]||0)+1}); return m;
+}
+function topEntries(obj,n=10){return Object.entries(obj).sort((a,b)=>b[1]-a[1]).slice(0,n)}
+
+function render(){
+  const d=filtered();
+  $("kSales").textContent=fmtInt(d.length);
+  $("kRevenue").textContent=money(d.reduce((s,r)=>s+(Number(r.SalesPrice_SNTZD)||0),0));
+  const years=countBy(d,fields.year), models=countBy(d,fields.model);
+  const ty=topEntries(years,1)[0], tm=topEntries(models,1)[0];
+  $("kYear").textContent=ty?ty[0]:"—"; $("kYearSub").textContent=ty?`${fmtInt(ty[1])} vendas`:"sem dados";
+  $("kModel").textContent=tm?tm[0]:"—"; $("kModelSub").textContent=tm?`${fmtInt(tm[1])} vendas`:"sem dados";
+  renderYears(years); renderModels(models); renderCities(d); renderPayChart(d); renderRevenueCity(d);
+}
+function renderYears(obj){
+  const el=$("yearBars"); el.innerHTML=""; const e=topEntries(obj,12), max=e.length?e[0][1]:1;
+  e.sort((a,b)=>Number(a[0])-Number(b[0]));
+  e.forEach(([k,v])=>el.innerHTML+=`<div class="barcol"><div class="bar" style="height:${Math.max(8,v/max*88)}%;${v===max?'background:#d5001c':''}"><span>${v}</span></div></div><div style="display:none"></div>`);
+  // Add labels as an overlay row
+  if(e.length){ el.insertAdjacentHTML("afterend",`<div style="display:flex;gap:10px;padding:0 8px">${e.map(([k])=>`<div style="flex:1;text-align:center;font-size:9px;color:#666">${k}</div>`).join("")}</div>`); }
+}
+function renderModels(obj){
+  const el=$("modelBars"); el.innerHTML=""; const e=topEntries(obj,12), max=e.length?e[0][1]:1;
+  e.forEach(([k,v])=>el.innerHTML+=`<div class="barcol"><div class="bar" title="${k}" style="height:${Math.max(8,v/max*88)}%;${v===max?'background:#d5001c':''}"><span>${v}</span></div></div>`);
+  if(e.length){ el.insertAdjacentHTML("afterend",`<div style="display:flex;gap:10px;padding:0 8px">${e.map(([k])=>`<div style="flex:1;text-align:center;font-size:9px;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${k}">${k}</div>`).join("")}</div>`); }
+  const top=e[0]; $("modelInsight").textContent=top
+    ? `Insight: ${top[0]} lidera o recorte com ${fmtInt(top[1])} venda(s). Use o filtro de cidade para identificar onde esse modelo concentra sua popularidade.`
+    : "Não há dados para o recorte selecionado.";
+}
+function renderCities(d){
+  const byCity={};
+  d.forEach(r=>{
+    const c=r[fields.city]; if(!c)return;
+    byCity[c] ||= []; byCity[c].push(r);
+  });
+  const rows=Object.entries(byCity).map(([city,rs])=>{
+    const m=countBy(rs,fields.model), top=topEntries(m,1)[0];
+    return {city,n:rs.length,model:top?top[0]:"—",modelN:top?top[1]:0};
+  }).sort((a,b)=>b.n-a.n).slice(0,10);
+  $("cityTable").innerHTML=rows.length?`<table class="citytable"><thead><tr><th>#</th><th>Cidade</th><th>Vendas</th><th>Modelo popular</th><th>Qtd.</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td class="rank">${String(i+1).padStart(2,"0")}</td><td>${r.city}</td><td>${fmtInt(r.n)}</td><td><span class="pill">${r.model}</span></td><td>${r.modelN}</td></tr>`).join("")}</tbody></table>`:`<div class="empty">Nenhum registro encontrado.</div>`;
+  if(rows.length){
+    const r=rows[0]; $("cityInsight").textContent=`Insight: ${r.city} apresenta o maior volume no recorte (${r.n} vendas), com ${r.model} como modelo mais recorrente. Compare outras cidades usando o filtro para encontrar padrões locais.`;
+  }else $("cityInsight").textContent="Ajuste os filtros para gerar novos insights.";
+}
+
+function renderPayChart(d){
+  const counts = countBy(d, fields.pay),
+        entries = topEntries(counts, 8),
+        total = d.length || 1;
+
+  let angle = 0;
+  let stops = [];
+
+  const colors = [
+    "#111",
+    "#d5001c",
+    "#ffb400",
+    "#777",
+    "#c9c9c5",
+    "#555",
+    "#e3e3df",
+    "#999"
+  ];
+
+  entries.forEach(([k,v],i) => {
+    const next = angle + (v / total) * 360;
+
+    stops.push(
+      `${colors[i % colors.length]} ${angle}deg ${next}deg`
+    );
+
+    angle = next;
+  });
+
+  $("payChart").innerHTML = entries.length
+    ? `
+      <div
+        class="donut"
+        style="background:conic-gradient(${stops.join(",")})"
+      >
+        <div class="donut-center">
+
+          <div class="donut-value">
+            ${fmtInt(d.length)}
+          </div>
+
+          <div class="donut-label">
+            VENDAS
+          </div>
+
+        </div>
+      </div>
+
+      <div class="dlegend">
+        ${entries.map(([k,v],i) => `
+          <span>
+            <i
+              class="swatch"
+              style="background:${colors[i % colors.length]}"
+            ></i>
+
+            ${k}: <b>${Math.round(v / total * 100)}%</b>
+          </span>
+        `).join("")}
+      </div>
+    `
+    : `<div class="empty">Sem dados.</div>`;
+}
+
+function renderRevenueCity(d){
+  const cities={};
+  d.forEach(r=>{const c=r[fields.city];if(c)cities[c]=(cities[c]||0)+(Number(r.SalesPrice_SNTZD)||0)});
+  const e=Object.entries(cities).sort((a,b)=>b[1]-a[1]).slice(0,8), max=e.length?e[0][1]:1;
+  $("revenueCity").innerHTML=e.length?e.map(([c,v])=>`<div class="hrow"><span title="${c}">${c}</span><div class="track"><div class="fill" style="width:${v/max*100}%"></div></div><b>${money(v)}</b></div>`).join(""):`<div class="empty">Sem dados.</div>`;
+}
+
+function resetFilters(){["model","year","city","pay"].forEach(id=>$(id).value="");render()}
+render();
+</script>
+
+</body></html>
